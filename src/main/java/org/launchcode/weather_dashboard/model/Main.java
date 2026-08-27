@@ -6,6 +6,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 // This class represents the properties we want from the "main" key of
 // the JSON payload received from OpenWeatherMap.
 
+
+// class names are all descriptive
+// Code is well organized and easy  to read and follow
+// No bugs found other than unused setters which we were instructed to create
+// mapping is done clearly as far as I could tell
+// yes all errors are handled gracefully
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Main {
 
@@ -19,6 +26,7 @@ public class Main {
 }
 
     // Getters and setters
+
     public double getTemp() {
         return temp;
     }
