@@ -10,11 +10,7 @@ import org.springframework.web.client.HttpClientErrorException;
 // at https://openweathermap.org/api. This uses both the Geocoding API
 // and the Current Weather Data from the Weather API.
 
-// TODO #4
-//  Complete the service below using what you know about RestTemplate.
-//  Refer to the documentation for both APIs to understand how the endpoints are constructed:
-//  https://openweathermap.org/api/geocoding-api?collection=other
-//  https://openweathermap.org/api/current?collection=current_forecast
+
 
 // NOTE: The API key below is registered to Lead Instructor Carrie. You can get your own,
 // but it may take an hour or two to be activated. Use Carrie's to test your app while
@@ -23,7 +19,8 @@ import org.springframework.web.client.HttpClientErrorException;
 @Service
 public class WeatherService {
 
-    // TODO #4A: Create a new instance of RestTemplate
+    // new instance of RestTemplate
+    private final RestTemplate restTemplate = new RestTemplate();
     private static final String API_KEY = "e545f065756897815298117073bed7af"; // see note above
     private static final String GEO_URL = "http://api.openweathermap.org/geo/1.0/direct?q={city}&limit=1&appid={key}";
     private static final String WEATHER_URL = "https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={key}&units=metric";
@@ -31,9 +28,8 @@ public class WeatherService {
     public WeatherData getCurrentWeather(String city) {
         try {
             // Step 1: Call Geocoding API to get coordinates using city name
-            // TODO #4B: replace null with the necessary use of your RestTemplate instance
-            //  and pass in all necessary arguments for the endpoint, class, and the placeholders in GEO_URL
-            GeocodeResult[] geoResults = null;
+
+            GeocodeResult[] geoResults = restTemplate.getForObject(GEO_URL, GeocodeResult[].class, city, API_KEY);
 
             if (geoResults == null || geoResults.length == 0) {
                 throw new RuntimeException("City not found: " + city);
@@ -43,9 +39,8 @@ public class WeatherService {
             double lon = geoResults[0].lon();
 
             // Step 2: Call Weather API using lat/lon
-            // TODO #4C: replace null with the necessary use of your RestTemplate instance
-            //  and pass in all necessary arguments for the endpoint, class, and the placeholders in WEATHER_URL
-            WeatherData weather = null;
+
+            WeatherData weather = restTemplate.getForObject(WEATHER_URL, WeatherData.class, lat, lon, API_KEY);
 
             if (weather == null) {
                 throw new RuntimeException("No weather data received for coordinates (" + lat + ", " + lon + ")");
